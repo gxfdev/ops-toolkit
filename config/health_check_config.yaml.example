@@ -1,0 +1,128 @@
+# 服务器健康检查配置文件
+# 复制此文件为 health_check_config.yaml 并根据实际环境修改
+
+# 告警阈值配置
+thresholds:
+  # CPU 告警阈值（百分比）
+  cpu_warning: 80
+  cpu_critical: 95
+  # 每核 CPU 负载均值阈值
+  load_avg_per_cpu: 1.5
+  # 内存告警阈值（百分比）
+  memory_warning: 80
+  memory_critical: 95
+  # Swap 告警阈值（百分比）
+  swap_warning: 50
+  # 磁盘告警阈值（百分比）
+  disk_warning: 80
+  disk_critical: 95
+  # Inode 告警阈值（百分比，0 表示不检查）
+  inode_warning: 80
+
+# 各检查项配置
+checks:
+  # CPU 检查
+  cpu:
+    enabled: true
+
+  # 内存检查
+  memory:
+    enabled: true
+
+  # 磁盘检查
+  disk:
+    enabled: true
+    # 要检查的挂载点列表
+    paths:
+      - "/"
+
+  # 系统服务检查
+  services:
+    enabled: true
+    list:
+      - name: sshd
+        expected: active
+      - name: cron
+        expected: active
+      # - name: nginx
+      #   expected: active
+      # - name: mysql
+      #   expected: active
+      # - name: docker
+      #   expected: active
+
+  # 进程检查
+  processes:
+    enabled: true
+    list:
+      # - name: nginx
+      #   min_count: 1
+      #   max_count: 0
+      # - name: node
+      #   min_count: 1
+      #   max_count: 10
+
+  # 端口检查
+  ports:
+    enabled: true
+    list:
+      - port: 22
+        host: localhost
+        expected: open
+        timeout: 3
+      # - port: 80
+      #   host: localhost
+      #   expected: open
+      # - port: 443
+      #   host: localhost
+      #   expected: open
+      # - port: 3306
+      #   host: localhost
+      #   expected: open
+
+  # 网络连通性检查
+  network:
+    enabled: true
+    targets:
+      - host: 8.8.8.8
+        protocol: icmp
+        timeout: 5
+      # - host: baidu.com
+      #   port: 443
+      #   protocol: tcp
+      #   timeout: 5
+
+  # SSL 证书检查
+  ssl:
+    enabled: false
+    certificates:
+      # - domain: example.com
+      #   port: 443
+      #   warning_days: 30
+      #   critical_days: 7
+
+  # 自定义命令检查
+  custom_commands:
+    enabled: false
+    list:
+      # - name: check_docker
+      #   command: "docker info"
+      #   expected_exit_code: 0
+      #   timeout: 10
+
+# 通知配置
+notification:
+  enabled: false
+  # 即使状态正常也发送通知
+  notify_on_ok: false
+  email:
+    smtp_host: smtp.example.com
+    smtp_port: 465
+    smtp_user: alert@example.com
+    smtp_pass: ""
+    sender: alert@example.com
+    receivers:
+      - admin@example.com
+    use_tls: true
+  webhook:
+    url: ""

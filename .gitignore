@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Configuration files with sensitive data
+config/backup_config.yaml
+config/log_cleanup_config.yaml
+config/health_check_config.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

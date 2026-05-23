@@ -1,0 +1,74 @@
+# 数据库备份配置文件
+# 复制此文件为 backup_config.yaml 并根据实际环境修改
+
+# 备份文件存储目录
+backup_dir: /data/backups/db
+
+# 备份文件保留天数（0 表示永久保留）
+retention_days: 7
+
+# 是否压缩备份文件
+compress: true
+
+# 数据库列表
+databases:
+  # MySQL 备份示例
+  - name: all
+    type: mysql
+    enabled: false
+    host: localhost
+    port: 3306
+    user: root
+    password: ""
+    # 指定要备份的数据库列表，为空则备份所有数据库
+    databases: []
+    # mysqldump 额外参数
+    extra_opts: "--max-allowed-packet=512M"
+
+  # PostgreSQL 备份示例
+  - name: all
+    type: postgresql
+    enabled: false
+    host: localhost
+    port: 5432
+    user: postgres
+    password: ""
+    databases: []
+    extra_opts: ""
+
+  # MongoDB 备份示例
+  - name: all
+    type: mongodb
+    enabled: false
+    host: localhost
+    port: 27017
+    user: ""
+    password: ""
+    auth_db: admin
+    databases: []
+
+  # Redis 备份示例
+  - name: redis
+    type: redis
+    enabled: false
+    host: localhost
+    port: 6379
+    password: ""
+    # Redis RDB 文件路径（用于直接复制方式备份）
+    rdb_path: /var/lib/redis/dump.rdb
+
+# 通知配置
+notification:
+  enabled: false
+  email:
+    smtp_host: smtp.example.com
+    smtp_port: 465
+    smtp_user: alert@example.com
+    smtp_pass: ""
+    sender: alert@example.com
+    receivers:
+      - admin@example.com
+    use_tls: true
+  webhook:
+    # 企业微信/钉钉 Webhook 地址
+    url: ""

@@ -1,0 +1,89 @@
+# 日志清理配置文件
+# 复制此文件为 log_cleanup_config.yaml 并根据实际环境修改
+
+# 全局保留天数（规则中未指定时使用此值）
+retention_days: 30
+
+# 最低可用磁盘空间（GB），低于此值会强制清理
+min_free_space_gb: 1
+
+# 是否为试运行模式（不实际删除文件）
+dry_run: false
+
+# 清理规则列表
+rules:
+  # Nginx 日志清理
+  - name: nginx_logs
+    enabled: false
+    directory: /var/log/nginx
+    patterns:
+      - "*.log"
+      - "*.log.*"
+    recursive: false
+    retention_days: 30
+    max_size_mb: 500
+    keep_count: 5
+    # 清理动作：delete（删除）或 compress（压缩）
+    action: delete
+    # 是否从文件名中解析日期来判断文件是否过期
+    use_filename_date: true
+
+  # 应用日志清理
+  - name: app_logs
+    enabled: false
+    directory: /var/log/app
+    patterns:
+      - "*.log"
+      - "*.log.*"
+      - "*.log.*.gz"
+    recursive: true
+    retention_days: 14
+    max_size_mb: 200
+    keep_count: 0
+    action: delete
+    use_filename_date: true
+
+  # 系统日志清理
+  - name: system_logs
+    enabled: false
+    directory: /var/log
+    patterns:
+      - "*.log"
+      - "*.log.*"
+      - "*.old"
+    recursive: false
+    retention_days: 60
+    max_size_mb: 100
+    keep_count: 3
+    action: compress
+    use_filename_date: false
+
+  # 临时文件清理
+  - name: tmp_files
+    enabled: false
+    directory: /tmp
+    patterns:
+      - "*.tmp"
+      - "*.temp"
+      - "*.bak"
+    recursive: true
+    retention_days: 7
+    max_size_mb: 0
+    keep_count: 0
+    action: delete
+    use_filename_date: false
+
+# 通知配置
+notification:
+  enabled: false
+  email:
+    smtp_host: smtp.example.com
+    smtp_port: 465
+    smtp_user: alert@example.com
+    smtp_pass: ""
+    sender: alert@example.com
+    receivers:
+      - admin@example.com
+    use_tls: true
+  webhook:
+    url: ""
